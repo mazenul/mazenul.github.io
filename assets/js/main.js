@@ -1,130 +1,29 @@
-/* ============================================
-   MAIN.JS — All interactivity
-   Profile Website: Md. Mazenul Islam Khan
-   ============================================ */
-
-/* ---------- Footer year ---------- */
+// Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* ---------- Navbar scroll effect ---------- */
-const navbar = document.getElementById('navbar');
+// Mobile menu
+const menuButton = document.getElementById('menuButton');
+const navLinks = document.getElementById('navLinks');
 
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 40) {
-    navbar.classList.add('scrolled');
-  } else {
-    navbar.classList.remove('scrolled');
-  }
-  highlightActiveNav();
-}, { passive: true });
-
-/* ---------- Hamburger mobile menu ---------- */
-const hamburger  = document.getElementById('hamburger');
-const navLinks   = document.getElementById('navLinks');
-
-hamburger.addEventListener('click', () => {
-  hamburger.classList.toggle('open');
-  navLinks.classList.toggle('open');
-  document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
-});
-
-// Close mobile menu on link click
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    hamburger.classList.remove('open');
-    navLinks.classList.remove('open');
-    document.body.style.overflow = '';
-  });
-});
-
-/* ---------- Active nav link on scroll ---------- */
-const sections = document.querySelectorAll('section[id]');
-const navItems = document.querySelectorAll('.nav-links a');
-
-function highlightActiveNav() {
-  const scrollY = window.scrollY + 100;
-
-  sections.forEach(section => {
-    const top    = section.offsetTop;
-    const height = section.offsetHeight;
-    const id     = section.getAttribute('id');
-
-    if (scrollY >= top && scrollY < top + height) {
-      navItems.forEach(a => {
-        a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
-      });
-    }
-  });
+function setMenu(open) {
+  navLinks.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.textContent = open ? 'Close' : 'Menu';
 }
 
-/* ---------- Scroll reveal ---------- */
-const revealEls = document.querySelectorAll('.reveal');
+menuButton.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+navLinks.addEventListener('click', () => setMenu(false));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') setMenu(false);
+});
 
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      // Small stagger for sibling cards in a grid
-      const siblings = [...entry.target.parentElement.querySelectorAll('.reveal')];
-      const index    = siblings.indexOf(entry.target);
-      const delay    = index * 80;
-
-      setTimeout(() => {
-        entry.target.classList.add('visible');
-      }, delay);
-
-      revealObserver.unobserve(entry.target);
-    }
+// Mark the link of the section that is on screen
+const links = [...navLinks.querySelectorAll('a')];
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(({ isIntersecting, target }) => {
+    const link = links.find((item) => item.hash === `#${target.id}`);
+    if (link) link.classList.toggle('active', isIntersecting);
   });
-}, {
-  threshold: 0.12,
-  rootMargin: '0px 0px -40px 0px',
-});
+}, { rootMargin: '-45% 0px -50% 0px' });
 
-revealEls.forEach(el => revealObserver.observe(el));
-
-/* ---------- Contact form ---------- */
-const contactForm = document.getElementById('contactForm');
-const formNote    = document.getElementById('formNote');
-
-contactForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-
-  const name    = contactForm.name.value.trim();
-  const email   = contactForm.email.value.trim();
-  const message = contactForm.message.value.trim();
-
-  if (!name || !email || !message) {
-    showNote('Please fill in all fields.', true);
-    return;
-  }
-
-  // Simulate send (replace with your own backend / EmailJS / Formspree)
-  const btn = contactForm.querySelector('button[type="submit"]');
-  btn.textContent = 'Sending…';
-  btn.disabled    = true;
-
-  setTimeout(() => {
-    btn.textContent = 'Send Message ✉️';
-    btn.disabled    = false;
-    contactForm.reset();
-    showNote('Message sent! I\'ll get back to you soon 👋', false);
-  }, 1200);
-});
-
-function showNote(msg, isError) {
-  formNote.textContent  = msg;
-  formNote.className    = 'form-note show' + (isError ? ' error' : '');
-  setTimeout(() => { formNote.textContent = ''; formNote.className = 'form-note'; }, 4000);
-}
-
-/* ---------- Smooth scroll for all anchor links ---------- */
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', (e) => {
-    const target = document.querySelector(anchor.getAttribute('href'));
-    if (!target) return;
-    e.preventDefault();
-    const offset = 70; // navbar height
-    const top    = target.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top, behavior: 'smooth' });
-  });
-});
+document.querySelectorAll('section[id]').forEach((section) => observer.observe(section));

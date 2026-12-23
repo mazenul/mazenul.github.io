@@ -3,368 +3,229 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio of Md. Mazenul Islam Khan — CSE Student" />
-  <title>Md. Mazenul Islam Khan | CSE Student</title>
+  <title>Md. Mazenul Islam Khan | Computer Science Graduate</title>
+  <meta name="description" content="Portfolio of Md. Mazenul Islam Khan, a computer science graduate working on web development, machine learning and blockchain." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Md. Mazenul Islam Khan" />
+  <meta property="og:description" content="Web development, machine learning and blockchain projects." />
+  <meta property="og:url" content="https://mazenul.github.io/" />
 
-<!-- Google Fonts -->
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Stylesheets -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
-  <link rel="stylesheet" href="assets/css/animations.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ===== NAVBAR ===== -->
-  <header class="navbar" id="navbar">
+  <header class="navbar">
     <div class="container nav-inner">
-      <a href="#hero" class="nav-logo">Mazenul<span>.</span></a>
-      <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-logo">Mazenul Khan</a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
 
-  <main>
+  <main id="main">
 
-    <!-- ===== HERO ===== -->
-    <section class="hero" id="hero">
+    <section class="hero" id="home">
       <div class="container hero-inner">
-        <div class="hero-text reveal">
-          <p class="hero-greeting">Hey there, I'm</p>
-          <h1 class="hero-name">Md. Mazenul<br />Islam Khan</h1>
-          <p class="hero-role">
-            <span class="role-tag">CSE Student</span>
-            &nbsp;·&nbsp; Web Developer &nbsp;·&nbsp; AI Enthusiast
+        <div>
+          <h1>Md. Mazenul Islam Khan</h1>
+          <p class="hero-lead">
+            I'm a computer science graduate from North South University in Bangladesh. I build web
+            applications and work with machine learning and blockchain.
           </p>
-          <p class="hero-desc">
-            Pursuing BSc in Computer Science &amp; Engineering from <em>North South University</em>. I love building clean
-            web experiences and exploring the fascinating world of Artificial Intelligence &amp; Machine Learning.
+          <p class="actions">
+            <a href="#projects" class="btn btn-primary">See my projects</a>
+            <a href="#contact" class="btn">Get in touch</a>
           </p>
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">View My Work</a>
-            <a href="#contact" class="btn btn-outline">Get In Touch</a>
-          </div>
         </div>
-        <div class="hero-visual reveal reveal-right">
-          <div class="avatar-wrapper">
-            <div class="avatar-blob"></div>
-            <div class="avatar-img">
-              <!-- Replace src with your actual photo: assets/images/profile/your-photo.jpg -->
-              <img src="assets/images/profile/avatar.jpg" alt="Md. Mazenul Islam Khan" onerror="this.style.display='none'" />
-              <div class="avatar-placeholder">MK</div>
-            </div>
-          </div>
-          <div class="floating-badge badge-1">🤖 AI/ML</div>
-          <div class="floating-badge badge-2">💻 Web Dev</div>
-          <div class="floating-badge badge-3">✨ BlockChain</div>
-        </div>
-      </div>
-      <div class="scroll-indicator">
-        <span>Scroll down</span>
-        <div class="scroll-arrow"></div>
+        <img class="hero-image" src="assets/images/hero.webp" alt="Document verification project confirming that a certificate is authentic" width="900" height="562" />
       </div>
     </section>
 
-    <!-- ===== ABOUT ===== -->
-    <section class="about section" id="about">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="section-label">Get to know me</p>
-          <h2 class="section-title">About Me</h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-text reveal">
-            <p>
-              Hi! I'm <strong>Mazenul</strong>, a passionate Computer Science &amp; Engineering student
-              with a love for writing clean code and solving real-world problems through technology.
-            </p>
-            <p>
-              I enjoy building web projects and diving deep into Artificial Intelligence and Machine Learning.
-              The intersection of smart algorithms and real-world applications is what excites me most about computer science.
-            </p>
-            <p>
-              My goal is to grow at the crossroads of web development and AI — building things that are both
-              beautifully functional and intelligently powered.
-            </p>
-            <div class="about-highlights">
-              <div class="highlight-item">
-                <span class="highlight-icon">🎓</span>
-                <div>
-                  <strong>BSc in Computer Science and Engineering</strong>
-                  <span>Graduate</span>
-                </div>
-              </div>
-              <div class="highlight-item">
-                <span class="highlight-icon">📍</span>
-                <div>
-                  <strong>Bangladesh</strong>
-                  <span>Based In</span>
-                </div>
-              </div>
-              <div class="highlight-item">
-                <span class="highlight-icon">🌱</span>
-                <div>
-                  <strong>Always Learning</strong>
-                  <span>Growth Mindset</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="about-cards reveal reveal-right">
-            <div class="stat-card">
-              <span class="stat-num">10+</span>
-              <span class="stat-label">Projects Built</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-num">5+</span>
-              <span class="stat-label">Languages Known</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-num">∞</span>
-              <span class="stat-label">Curiosity Level</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-num">100%</span>
-              <span class="stat-label">Dedication</span>
-            </div>
-          </div>
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <h2>About me</h2>
+        <div class="about-text">
+          <p>
+            I like writing clean code and solving real problems with technology. Most of my work sits where
+            web development meets machine learning.
+          </p>
+          <p>
+            My goal is to keep growing in both, and to build things that work well and make good use of AI.
+          </p>
+          <dl class="facts">
+            <div><dt>Education</dt><dd>BSc in Computer Science and Engineering, North South University</dd></div>
+            <div><dt>Based in</dt><dd>Bangladesh</dd></div>
+            <div><dt>Focus</dt><dd>Web development, AI and machine learning, blockchain</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- ===== SKILLS ===== -->
-    <section class="skills section" id="skills">
+    <section class="section section-tint" id="skills">
       <div class="container">
-        <div class="section-header reveal">
-          <p class="section-label">What I work with</p>
-          <h2 class="section-title">My Skills</h2>
-        </div>
-        <div class="skills-grid reveal">
-
-          <div class="skill-category">
-            <h3 class="category-title">Languages</h3>
-            <div class="skill-pills">
-              <span class="pill">C</span>
-              <span class="pill">C++</span>
-              <span class="pill">Python</span>
-              <span class="pill">Java</span>
-              <span class="pill">JavaScript</span>
-              <span class="pill">Solidity</span>
-              <span class="pill">Assembly</span>
-              <span class="pill">Prolog</span>
-            </div>
+        <h2>Skills</h2>
+        <div class="skills-grid">
+          <div>
+            <h3>Languages</h3>
+            <ul class="pills">
+              <li>C</li>
+              <li>C++</li>
+              <li>Python</li>
+              <li>Java</li>
+              <li>JavaScript</li>
+              <li>Solidity</li>
+              <li>Assembly</li>
+              <li>Prolog</li>
+            </ul>
           </div>
-
-          <div class="skill-category">
-            <h3 class="category-title">Web</h3>
-            <div class="skill-pills">
-              <span class="pill">HTML5</span>
-              <span class="pill">CSS3</span>
-              <span class="pill">JavaScript</span>
-              <span class="pill">Responsive Design</span>
-              <span class="pill">Next.js</span>
-              <span class="pill">React.js</span>
-              <span class="pill">Tailwind CSS</span>
-              <span class="pill">ARM v7</span>
-            </div>
+          <div>
+            <h3>Web</h3>
+            <ul class="pills">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>React.js</li>
+              <li>Next.js</li>
+              <li>Tailwind CSS</li>
+              <li>Responsive design</li>
+            </ul>
           </div>
-
-          <div class="skill-category">
-            <h3 class="category-title">CS Fundamentals</h3>
-            <div class="skill-pills">
-              <span class="pill">Data Structures</span>
-              <span class="pill">Algorithms</span>
-              <span class="pill">OOP</span>
-              <span class="pill">Relational DBMS</span>
-              <span class="pill">NON-Relational DBMS</span>
-              <span class="pill">ARM Protocals</span>
-            </div>
+          <div>
+            <h3>AI and machine learning</h3>
+            <ul class="pills">
+              <li>Machine learning</li>
+              <li>Neural networks</li>
+              <li>Scikit-learn</li>
+              <li>NumPy</li>
+              <li>Pandas</li>
+            </ul>
           </div>
-
-          <div class="skill-category">
-            <h3 class="category-title">AI / ML</h3>
-            <div class="skill-pills">
-              <span class="pill">Machine Learning</span>
-              <span class="pill">NumPy</span>
-              <span class="pill">Pandas</span>
-              <span class="pill">Scikit-learn</span>
-              <span class="pill">Neural Networks</span>
-            </div>
+          <div>
+            <h3>CS fundamentals</h3>
+            <ul class="pills">
+              <li>Data structures</li>
+              <li>Algorithms</li>
+              <li>OOP</li>
+              <li>Relational databases</li>
+              <li>Non-relational databases</li>
+            </ul>
           </div>
-
-          <div class="skill-category">
-            <h3 class="category-title">Tools</h3>
-            <div class="skill-pills">
-              <span class="pill">Git</span>
-              <span class="pill">GitHub</span>
-              <span class="pill">VS Code</span>
-              <span class="pill">Linux</span>
-              <span class="pill">Jupyter Notebook</span>
-            </div>
+          <div>
+            <h3>Low-level systems</h3>
+            <ul class="pills">
+              <li>ARMv7</li>
+              <li>ARM protocols</li>
+            </ul>
           </div>
-
+          <div>
+            <h3>Tools</h3>
+            <ul class="pills">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>Linux</li>
+              <li>VS Code</li>
+              <li>Jupyter Notebook</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== PROJECTS ===== -->
-    <section class="projects section" id="projects">
+    <section class="section" id="projects">
       <div class="container">
-        <div class="section-header reveal">
-          <p class="section-label">Things I've built</p>
-          <h2 class="section-title">Projects</h2>
-        </div>
-        <div class="projects-grid">
-
-          <article class="project-card reveal">
-            <div class="project-img">
-              <img src="assets/images/projects/project1.jpg" alt="Project 1" onerror="this.style.display='none'" />
-              <div class="project-img-placeholder">01</div>
+        <h2>Projects</h2>
+        <div class="projects">
+          <article class="project">
+            <div class="project-image project-image-popup">
+              <img src="assets/images/projects/phishing-detection.webp" alt="Extension popup showing a risk score of 94 out of 100 and the verdict unsafe" width="680" height="720" loading="lazy" />
             </div>
-            <div class="project-info">
-              <div class="project-tags">
-                <span class="tag">HTML</span>
-                <span class="tag">CSS</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">python</span>
-                <span class="tag">Machine Learning</span>
-                <span class="tag">Deep Learning</span>
-              </div>
-              <h3 class="project-title">Chrome Extension to detect phishing websites using Machine Learning and Deep Learning</h3>
-              <p class="project-desc">
-                I build used a lightGBM classifier model & character Level Transformer model. Ensemble result to classify phishing website in realtime.
+            <div>
+              <h3>Phishing detection browser extension</h3>
+              <p>A Chrome extension that rates websites as you browse. It combines a LightGBM classifier with a character-level Transformer model and shows the result as one risk score.</p>
+              <ul class="pills">
+                <li>Python</li>
+                <li>PyTorch</li>
+                <li>LightGBM</li>
+                <li>FastAPI</li>
+                <li>JavaScript</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/mazenul/Phishing_detection" target="_blank" rel="noopener">View code on GitHub</a>
               </p>
-              <div class="project-links">
-                <a href="https://github.com/mazenul/Phishing_detection" class="project-link" target="_blank" rel="noopener">GitHub link →</a>
-                <!-- <a href="#" class="project-link project-link-secondary" target="_blank" rel="noopener">GitHub</a> -->
-              </div>
             </div>
           </article>
-
-          <article class="project-card reveal">
-            <div class="project-img">
-              <img src="assets/images/projects/project2.jpg" alt="Project 2" onerror="this.style.display='none'" />
-              <div class="project-img-placeholder">02</div>
+          <article class="project">
+            <div class="project-image">
+              <img src="assets/images/projects/document-verification.webp" alt="Upload page showing that a document was stored on the blockchain" width="900" height="562" loading="lazy" />
             </div>
-            <div class="project-info">
-              <div class="project-tags">
-                <span class="tag">Python</span>
-                <span class="tag">Algorithm</span>
-                <span class="tag">Solidity</span>
-                <span class="tag">Smart Contracts</span>
-                <span class="tag">BlockChain</span>
-                <span class="tag">Html</span>
-                <span class="tag">CSS</span>
-              </div>
-              <h3 class="project-title">BlockChain Based Document Varification</h3>
-              <p class="project-desc">
-                We build a cost efficient document varification system. Here we use hash code to verify the document. We do it for pdf and word files. 
-                Instead of storing entire documents on the blockchain, the system stores only their SHA-256 hashes, significantly reducing storage costs and improving cost efficiency.
-                This is also pubished in IEEE conference.
+            <div>
+              <h3>Blockchain document verification</h3>
+              <p>A cost-efficient way to check whether a document has been changed. Only the SHA-256 hash of the file is stored on the blockchain, never the file itself, which keeps storage costs low. Published at an IEEE conference.</p>
+              <ul class="pills">
+                <li>Solidity</li>
+                <li>Ethereum</li>
+                <li>Web3.js</li>
+                <li>Python</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/mazenul/Document_verification_blockchain" target="_blank" rel="noopener">View code on GitHub</a>
+                <a href="https://ieeexplore.ieee.org/abstract/document/11542278/" target="_blank" rel="noopener">Read the IEEE paper</a>
               </p>
-              <div class="project-links">
-                <a href="https://github.com/mazenul/Document_verification_blockchain" class="project-link" target="_blank" rel="noopener">GitHub link →</a>
-                <a href="https://ieeexplore.ieee.org/abstract/document/11542278/" class="project-link project-link-secondary" target="_blank" rel="noopener">Google Scholar Link</a>
-              </div>
             </div>
           </article>
-
-          <article class="project-card reveal">
-            <div class="project-img">
-              <img src="assets/images/projects/project3.jpg" alt="Project 3" onerror="this.style.display='none'" />
-              <div class="project-img-placeholder">03</div>
+          <article class="project">
+            <div class="project-image">
+              <img src="assets/images/projects/hospital-management.webp" alt="Home page of the hospital management system" width="1280" height="800" loading="lazy" />
             </div>
-            <div class="project-info">
-              <div class="project-tags">
-                <span class="tag">Html</span>
-                <span class="tag">CSS</span>
-                <span class="tag">PHP</span>
-                <span class="tag">MySQL</span>
-              </div>
-              <h3 class="project-title">Hospital Management System</h3>
-              <p class="project-desc">
-                I build a website to manage Hospital essentials like showing available doctors list, make appointments, showing available test and there prices etc.
+            <div>
+              <h3>Hospital management system</h3>
+              <p>A website for everyday hospital tasks: finding available doctors, booking appointments, and looking up medical tests and their prices.</p>
+              <ul class="pills">
+                <li>PHP</li>
+                <li>MySQL</li>
+                <li>HTML</li>
+                <li>CSS</li>
+              </ul>
+              <p class="project-links">
+                <a href="https://github.com/mazenul/Hospital_Management_System" target="_blank" rel="noopener">View code on GitHub</a>
               </p>
-              <div class="project-links">
-                <a href="https://github.com/mazenul/Hospital_Management_System.git" class="project-link" target="_blank" rel="noopener">GitHub link →</a>
-                <!-- <a href="#" class="project-link project-link-secondary" target="_blank" rel="noopener">GitHub</a> -->
-              </div>
             </div>
           </article>
-
         </div>
       </div>
     </section>
 
-    <!-- ===== CONTACT ===== -->
-    <section class="contact section" id="contact">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="section-label">Let's talk</p>
-          <h2 class="section-title">Get In Touch</h2>
-        </div>
-        <div class="contact-grid">
-          <div class="contact-info reveal">
-            <p class="contact-intro">
-              Whether you have a project in mind, want to collaborate, or just want to say hi —
-              my inbox is always open. I'll get back to you as soon as I can!
-            </p>
-            <div class="contact-links">
-              <a href="mailto:your.email@example.com" class="contact-item">
-                <span class="contact-icon">📧</span>
-                <span>imazenul@gmail.com</span>
-              </a>
-              <a href="https://github.com/mazenul" target="_blank" rel="noopener" class="contact-item">
-                <span class="contact-icon">🐙</span>
-                <span>github.com/mazenul</span>
-              </a>
-              <a href="https://www.linkedin.com/in/mazenul-islam-khan-3b504921b/" target="_blank" rel="noopener" class="contact-item">
-                <span class="contact-icon">💼</span>
-                <span>linkedin.com/in/mazenul-islam-khan</span>
-              </a>
-            </div>
-          </div>
-
-
-
-
-          <h1 class="section-title" >New Features <br> Under Constraction ...</h1>
-          <!-- <form class="contact-form reveal reveal-right" id="contactForm">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" required />
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="your@email.com" required />
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" placeholder="What's on your mind?" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full">Send Message ✉️</button>
-            <p class="form-note" id="formNote"></p>
-          </form> -->
+    <section class="section section-tint" id="contact">
+      <div class="container about-grid">
+        <h2>Contact</h2>
+        <div>
+          <p class="contact-intro">
+            Have a project in mind, want to work together, or just want to say hi? Send me a message and
+            I'll reply as soon as I can.
+          </p>
+          <dl class="facts">
+            <div><dt>Email</dt><dd><a href="mailto:imazenul@gmail.com">imazenul@gmail.com</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/mazenul" target="_blank" rel="noopener">github.com/mazenul</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mazenul-islam-khan-3b504921b/" target="_blank" rel="noopener">linkedin.com/in/mazenul-islam-khan</a></dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <p>Designed &amp; built by <strong>Md. Mazenul Islam Khan</strong></p>
-      <p class="footer-sub">© <span id="year"></span> · All rights reserved</p>
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Md. Mazenul Islam Khan</p>
     </div>
   </footer>
 
