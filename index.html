@@ -1,32 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Md. Mazenul Islam Khan | Computer Science Graduate</title>
-  <meta name="description" content="Portfolio of Md. Mazenul Islam Khan, a computer science graduate working on web development, machine learning and blockchain." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Md. Mazenul Islam Khan | Software developer and computer science graduate</title>
+  <meta name="description" content="Computer science graduate from North South University, Dhaka. Web development, machine learning and blockchain projects, and a published IEEE conference paper. Open to graduate and internship roles." />
+  <meta name="theme-color" content="#0f3d33" />
+  <link rel="canonical" href="https://mazenul.github.io/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Md. Mazenul Islam Khan" />
-  <meta property="og:description" content="Web development, machine learning and blockchain projects." />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:title" content="Md. Mazenul Islam Khan, software developer" />
+  <meta property="og:description" content="I build software that helps people check what they can trust." />
   <meta property="og:url" content="https://mazenul.github.io/" />
+  <meta property="og:image" content="https://mazenul.github.io/assets/images/social-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Md. Mazenul Islam Khan",
+    "url": "https://mazenul.github.io/",
+    "email": "mailto:imazenul@gmail.com",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "North South University" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+    "sameAs": [
+      "https://github.com/mazenul",
+      "https://www.linkedin.com/in/mazenul-islam-khan-3b504921b/"
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#home" class="nav-logo">Mazenul Khan</a>
-      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
-      <nav class="nav-links" id="navLinks" aria-label="Main">
-        <a href="#about">About</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="wordmark" href="#top">Mazenul Islam Khan</a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#publication">Publication</a>
         <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -34,188 +54,223 @@
 
   <main id="main">
 
-    <section class="hero" id="home">
-      <div class="container hero-inner">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
         <div>
           <h1>Md. Mazenul Islam Khan</h1>
-          <p class="hero-lead">
-            I'm a computer science graduate from North South University in Bangladesh. I build web
-            applications and work with machine learning and blockchain.
+          <p class="statement">I build software that helps people check what they can trust.</p>
+          <p class="intro">
+            I’m a computer science graduate from North South University in Dhaka, working across web
+            development, machine learning and blockchain. My work includes a phishing detector for
+            Chrome and a document verification system published at an IEEE conference.
           </p>
+          <p class="intro">I’m looking for a graduate or internship role in software engineering.</p>
           <p class="actions">
-            <a href="#projects" class="btn btn-primary">See my projects</a>
-            <a href="#contact" class="btn">Get in touch</a>
+            <a class="button" href="#work">View my work</a>
+            <a class="button button-quiet" href="mailto:imazenul@gmail.com">Email me</a>
           </p>
         </div>
-        <img class="hero-image" src="assets/images/hero.webp" alt="Document verification project confirming that a certificate is authentic" width="900" height="562" />
+
+        <div class="demo" id="demo" hidden>
+          <h2>Try the idea behind my paper</h2>
+          <p>Every document has a digital fingerprint. Change one character and see what happens.</p>
+          <label for="demoText">Document text</label>
+          <textarea id="demoText" rows="2" maxlength="300" spellcheck="false" autocomplete="off">Payment terms: 30 days from the date of invoice.</textarea>
+          <div class="prints">
+            <div>
+              <p class="print-label">Original fingerprint</p>
+              <p class="print" id="printOriginal"></p>
+            </div>
+            <div>
+              <p class="print-label">Fingerprint now</p>
+              <p class="print" id="printNow"></p>
+            </div>
+          </div>
+          <div class="demo-foot">
+            <p class="verdict" id="verdict" role="status"></p>
+            <button type="button" id="restore" hidden>Restore the original</button>
+          </div>
+          <p class="demo-note">SHA-256, calculated in your browser. Nothing you type is sent anywhere.</p>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="about">
-      <div class="container about-grid">
-        <h2>About me</h2>
-        <div class="about-text">
-          <p>
-            I like writing clean code and solving real problems with technology. Most of my work sits where
-            web development meets machine learning.
+    <section class="section" id="work">
+      <div class="wrap">
+        <h2 class="section-title">Selected work</h2>
+
+        <article class="case">
+          <header class="case-head">
+            <h3>SurfShield</h3>
+            <p>A Chrome extension that warns you when a website looks like a phishing page.</p>
+          </header>
+          <div class="case-body">
+            <dl class="story">
+              <div><dt>Problem</dt><dd>Phishing addresses are made to look familiar, and most people only check a link after they have opened it.</dd></div>
+              <div><dt>Approach</dt><dd>Two models score each address: a character-level Transformer reads the raw URL, and a LightGBM classifier uses 49 page and address features. The more certain model counts for more in the final score. Both run on a local FastAPI server, not a cloud service.</dd></div>
+              <div><dt>Result</dt><dd>In 5-fold cross-validation on 208,862 balanced samples, the LightGBM model reached 99.0% accuracy and 98.5% recall. You can also right-click a link to check it before opening it.</dd></div>
+              <div><dt>Limits</dt><dd>Those figures describe the dataset, not the live web. Long addresses on genuine sites can still be marked unsafe, so the score is a hint and not proof.</dd></div>
+              <div><dt>Built with</dt><dd>Python, PyTorch, LightGBM, FastAPI, JavaScript, Chrome Manifest V3</dd></div>
+            </dl>
+            <figure class="shot shot-popup">
+              <img src="assets/images/projects/phishing-detection.webp" width="680" height="720" loading="lazy" alt="SurfShield popup giving a suspicious address a risk score of 94 out of 100 and the verdict unsafe" />
+              <figcaption>The popup shows one score, then the result from each model.</figcaption>
+            </figure>
+          </div>
+          <p class="links"><a href="https://github.com/mazenul/Phishing_detection">SurfShield code on GitHub</a></p>
+        </article>
+
+        <article class="case">
+          <header class="case-head">
+            <h3>Blockchain document verification</h3>
+            <p>A web application that shows whether a document has been altered since it was registered.</p>
+          </header>
+          <div class="case-body">
+            <dl class="story">
+              <div><dt>Problem</dt><dd>Checking that a certificate or contract is genuine usually means trusting one central authority to keep the record safe and available.</dd></div>
+              <div><dt>Approach</dt><dd>The browser calculates the file’s SHA-256 hash and an Ethereum smart contract stores it with the file name, a timestamp and the uploader’s address. The file itself is never uploaded.</dd></div>
+              <div><dt>Result</dt><dd>A working application on the Sepolia test network, and a published IEEE conference paper. Checking a document is a free, read-only call to the contract.</dd></div>
+              <div><dt>Limits</dt><dd>It proves that a file is unchanged, not that its contents were true in the first place. Users also need a MetaMask wallet.</dd></div>
+              <div><dt>Built with</dt><dd>Solidity, Ethereum, Web3.js, MetaMask, JavaScript, Python</dd></div>
+            </dl>
+            <figure class="shot">
+              <img src="assets/images/projects/document-verification.webp" width="800" height="605" loading="lazy" alt="Verification page confirming that certificate.pdf exists on the blockchain and has not been tampered with" />
+              <figcaption>A file whose hash matches the record on the blockchain.</figcaption>
+            </figure>
+          </div>
+          <p class="links">
+            <a href="https://github.com/mazenul/Document_verification_blockchain">Document verification code on GitHub</a>
+            <a href="#publication">About the paper</a>
           </p>
-          <p>
-            My goal is to keep growing in both, and to build things that work well and make good use of AI.
-          </p>
-          <dl class="facts">
-            <div><dt>Education</dt><dd>BSc in Computer Science and Engineering, North South University</dd></div>
-            <div><dt>Based in</dt><dd>Bangladesh</dd></div>
-            <div><dt>Focus</dt><dd>Web development, AI and machine learning, blockchain</dd></div>
-          </dl>
+        </article>
+
+        <article class="case">
+          <header class="case-head">
+            <h3>Doomsday Ready</h3>
+            <p>A full-stack planner that puts films in the right viewing order and books group seats.</p>
+          </header>
+          <div class="case-body">
+            <dl class="story">
+              <div><dt>Problem</dt><dd>A set brief: films depend on earlier films, and cinemas only sell seats in fixed bundles. Users need a valid order and the fewest bundles that fit their group exactly.</dd></div>
+              <div><dt>Approach</dt><dd>A React front end on an Express API. A depth-first search orders the films and rejects circular links, and dynamic programming finds the smallest set of bundles. Neither uses a solving library.</dd></div>
+              <div><dt>Result</dt><dd>All 10 automated tests pass, including every example in the brief. The whole system starts with one Docker Compose command.</dd></div>
+              <div><dt>AI use</dt><dd>The brief allowed AI tools. The first version was generated with Claude, and the project’s README says so.</dd></div>
+              <div><dt>Built with</dt><dd>React, Vite, Node.js, Express, Docker</dd></div>
+            </dl>
+            <figure class="shot">
+              <img src="assets/images/projects/doomsday-ready.webp" width="1312" height="896" loading="lazy" alt="Rewatch plan listing seven films in order, with three marked as watched and the remaining watch time" />
+              <figcaption>The planner works out the order from the links between films.</figcaption>
+            </figure>
+          </div>
+          <p class="links"><a href="https://github.com/mazenul/Doomsda-Ready">Doomsday Ready code on GitHub</a></p>
+        </article>
+
+        <article class="case">
+          <header class="case-head">
+            <h3>Rules Browser</h3>
+            <p>An Android browser where the user, not the website, sets the privacy rules.</p>
+          </header>
+          <div class="case-body">
+            <dl class="story">
+              <div><dt>Problem</dt><dd>Privacy settings in mobile browsers are often spread across several menus and hard to control in detail.</dd></div>
+              <div><dt>Approach</dt><dd>A small Kotlin app built on the system WebView. One screen holds every rule, and the app applies them to each page load and request.</dd></div>
+              <div><dt>Result</dt><dd>An app for Android 8.0 and newer. GitHub Actions builds an installable APK on every push.</dd></div>
+              <div><dt>Limits</dt><dd>There are no tabs yet, and third-party blocking compares domain names, so it is approximate.</dd></div>
+              <div><dt>Built with</dt><dd>Kotlin, Android WebView, Gradle, GitHub Actions</dd></div>
+            </dl>
+            <figure class="rules">
+              <table>
+                <caption>Rules in the app</caption>
+                <tbody>
+                  <tr><th scope="row">Content</th><td>JavaScript, pop-ups, location</td></tr>
+                  <tr><th scope="row">Cookies</th><td>Block all or third-party only, wipe on exit</td></tr>
+                  <tr><th scope="row">Network</th><td>Force HTTPS, block third-party requests, own blocklist</td></tr>
+                  <tr><th scope="row">Always on</th><td>Camera, microphone and mixed content blocked</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+          <p class="links"><a href="https://github.com/mazenul/RulesBrowser">Rules Browser code on GitHub</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-ruled" id="more">
+      <div class="wrap split">
+        <h2 class="section-title">Other projects</h2>
+        <ul class="ledger">
+          <li>
+            <h3><a href="https://github.com/mazenul/Hospital_Management_System">Hospital Management System</a></h3>
+            <p>Appointments, medical tests, billing and a blood bank, with separate access for patients, doctors and administrators. A group project for a university database course.</p>
+            <p class="tech">PHP, MySQL</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/mazenul/Machine_learning">Machine Learning Notes</a></h3>
+            <p>A written workflow for tabular data, from cleaning a raw dataset to saving a validated model, with code for each step.</p>
+            <p class="tech">Python, scikit-learn, pandas</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/mazenul/Api_Details">REST API Examples</a></h3>
+            <p>Short scripts showing requests, authorisation, timeouts and error handling.</p>
+            <p class="tech">Python, requests</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/mazenul/Age_calculator">Age Calculator</a></h3>
+            <p>Works out an exact age in years, months and days, including leap years and short months.</p>
+            <p class="tech">HTML, CSS, JavaScript</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="publication">
+      <div class="wrap split">
+        <h2 class="section-title">Publication</h2>
+        <div class="paper">
+          <h3><a href="https://ieeexplore.ieee.org/abstract/document/11542278/">Blockchain-Based Document Verification System Using Ethereum Smart Contracts and Cryptographic Hashing</a></h3>
+          <p>Md. Mazenul Islam (first author), Akib Sadman Nafi, Kazi Refat Ullah, Jonayed Hossain, Ahmed Faizul Haque Dhrubo, Souvik Pramanik and Mohammad Abdul Qayum</p>
+          <p>2026 IEEE 2nd International Conference on Secure IoT, Assured and Trusted Computing (SATC), Houston, Texas, 24 to 26 March 2026</p>
+          <p>DOI: <a href="https://doi.org/10.1109/SATC69565.2026.11542278">10.1109/SATC69565.2026.11542278</a></p>
         </div>
       </div>
     </section>
 
-    <section class="section section-tint" id="skills">
-      <div class="container">
-        <h2>Skills</h2>
-        <div class="skills-grid">
-          <div>
-            <h3>Languages</h3>
-            <ul class="pills">
-              <li>C</li>
-              <li>C++</li>
-              <li>Python</li>
-              <li>Java</li>
-              <li>JavaScript</li>
-              <li>Solidity</li>
-              <li>Assembly</li>
-              <li>Prolog</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Web</h3>
-            <ul class="pills">
-              <li>HTML5</li>
-              <li>CSS3</li>
-              <li>React.js</li>
-              <li>Next.js</li>
-              <li>Tailwind CSS</li>
-              <li>Responsive design</li>
-            </ul>
-          </div>
-          <div>
-            <h3>AI and machine learning</h3>
-            <ul class="pills">
-              <li>Machine learning</li>
-              <li>Neural networks</li>
-              <li>Scikit-learn</li>
-              <li>NumPy</li>
-              <li>Pandas</li>
-            </ul>
-          </div>
-          <div>
-            <h3>CS fundamentals</h3>
-            <ul class="pills">
-              <li>Data structures</li>
-              <li>Algorithms</li>
-              <li>OOP</li>
-              <li>Relational databases</li>
-              <li>Non-relational databases</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Low-level systems</h3>
-            <ul class="pills">
-              <li>ARMv7</li>
-              <li>ARM protocols</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Tools</h3>
-            <ul class="pills">
-              <li>Git</li>
-              <li>GitHub</li>
-              <li>Linux</li>
-              <li>VS Code</li>
-              <li>Jupyter Notebook</li>
-            </ul>
-          </div>
+    <section class="section" id="skills">
+      <div class="wrap split">
+        <h2 class="section-title">Skills</h2>
+        <dl class="skills">
+          <div><dt>Web development</dt><dd>JavaScript, React, Next.js, Node.js, Express, PHP, HTML, CSS, Tailwind CSS</dd></div>
+          <div><dt>Machine learning</dt><dd>Python, PyTorch, LightGBM, scikit-learn, pandas, NumPy, FastAPI</dd></div>
+          <div><dt>Blockchain</dt><dd>Solidity, Ethereum, Web3.js, MetaMask</dd></div>
+          <div><dt>Data</dt><dd>MySQL, relational and non-relational database design</dd></div>
+          <div><dt>Mobile</dt><dd>Kotlin, Android</dd></div>
+          <div><dt>Embedded systems</dt><dd>C, C++, ARM assembly, STM32, FreeRTOS</dd></div>
+          <div><dt>Tools</dt><dd>Git, GitHub Actions, Docker, Linux, VS Code, Jupyter Notebook</dd></div>
+          <div><dt>Other languages</dt><dd>Java, Prolog</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-ruled" id="education">
+      <div class="wrap split">
+        <h2 class="section-title">Education</h2>
+        <div class="degree">
+          <h3>BSc in Computer Science and Engineering</h3>
+          <p>North South University, Dhaka, Bangladesh</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="projects">
-      <div class="container">
-        <h2>Projects</h2>
-        <div class="projects">
-          <article class="project">
-            <div class="project-image project-image-popup">
-              <img src="assets/images/projects/phishing-detection.webp" alt="Extension popup showing a risk score of 94 out of 100 and the verdict unsafe" width="680" height="720" loading="lazy" />
-            </div>
-            <div>
-              <h3>Phishing detection browser extension</h3>
-              <p>A Chrome extension that rates websites as you browse. It combines a LightGBM classifier with a character-level Transformer model and shows the result as one risk score.</p>
-              <ul class="pills">
-                <li>Python</li>
-                <li>PyTorch</li>
-                <li>LightGBM</li>
-                <li>FastAPI</li>
-                <li>JavaScript</li>
-              </ul>
-              <p class="project-links">
-                <a href="https://github.com/mazenul/Phishing_detection" target="_blank" rel="noopener">View code on GitHub</a>
-              </p>
-            </div>
-          </article>
-          <article class="project">
-            <div class="project-image">
-              <img src="assets/images/projects/document-verification.webp" alt="Upload page showing that a document was stored on the blockchain" width="900" height="562" loading="lazy" />
-            </div>
-            <div>
-              <h3>Blockchain document verification</h3>
-              <p>A cost-efficient way to check whether a document has been changed. Only the SHA-256 hash of the file is stored on the blockchain, never the file itself, which keeps storage costs low. Published at an IEEE conference.</p>
-              <ul class="pills">
-                <li>Solidity</li>
-                <li>Ethereum</li>
-                <li>Web3.js</li>
-                <li>Python</li>
-              </ul>
-              <p class="project-links">
-                <a href="https://github.com/mazenul/Document_verification_blockchain" target="_blank" rel="noopener">View code on GitHub</a>
-                <a href="https://ieeexplore.ieee.org/abstract/document/11542278/" target="_blank" rel="noopener">Read the IEEE paper</a>
-              </p>
-            </div>
-          </article>
-          <article class="project">
-            <div class="project-image">
-              <img src="assets/images/projects/hospital-management.webp" alt="Home page of the hospital management system" width="1280" height="800" loading="lazy" />
-            </div>
-            <div>
-              <h3>Hospital management system</h3>
-              <p>A website for everyday hospital tasks: finding available doctors, booking appointments, and looking up medical tests and their prices.</p>
-              <ul class="pills">
-                <li>PHP</li>
-                <li>MySQL</li>
-                <li>HTML</li>
-                <li>CSS</li>
-              </ul>
-              <p class="project-links">
-                <a href="https://github.com/mazenul/Hospital_Management_System" target="_blank" rel="noopener">View code on GitHub</a>
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-tint" id="contact">
-      <div class="container about-grid">
-        <h2>Contact</h2>
+    <section class="contact" id="contact">
+      <div class="wrap split">
+        <h2 class="section-title">Contact</h2>
         <div>
-          <p class="contact-intro">
-            Have a project in mind, want to work together, or just want to say hi? Send me a message and
-            I'll reply as soon as I can.
-          </p>
-          <dl class="facts">
+          <p class="contact-lead">If you’re hiring for a graduate or internship role, or have a question about any of this work, please get in touch.</p>
+          <dl class="skills">
             <div><dt>Email</dt><dd><a href="mailto:imazenul@gmail.com">imazenul@gmail.com</a></dd></div>
-            <div><dt>GitHub</dt><dd><a href="https://github.com/mazenul" target="_blank" rel="noopener">github.com/mazenul</a></dd></div>
-            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mazenul-islam-khan-3b504921b/" target="_blank" rel="noopener">linkedin.com/in/mazenul-islam-khan</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mazenul-islam-khan-3b504921b/">Mazenul Islam Khan</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/mazenul">github.com/mazenul</a></dd></div>
+            <div><dt>Location</dt><dd>Dhaka, Bangladesh (UTC+6)</dd></div>
           </dl>
         </div>
       </div>
@@ -224,8 +279,9 @@
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>&copy; <span id="year">2026</span> Md. Mazenul Islam Khan</p>
+    <div class="wrap">
+      <p>&copy; 2026 Md. Mazenul Islam Khan</p>
+      <p><a href="https://github.com/mazenul/mazenul.github.io">Source code for this site</a></p>
     </div>
   </footer>
 

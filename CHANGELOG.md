@@ -2,6 +2,32 @@
 
 All notable changes to this project are recorded here, newest first.
 
+## 2026-12-24: full redesign
+
+A calmer, more professional design, project case studies and the newer repositories. Full details are in the [redesign report](docs/redesign-report.md).
+
+### Added
+
+- Case studies for Doomsday Ready and Rules Browser
+- "Other projects" list: Hospital Management System, Machine Learning Notes, REST API Examples and Age Calculator
+- Publication section with the full IEEE citation and DOI
+- Interactive document fingerprint demo
+- Embedded systems, mobile, Node.js and Docker in Skills
+- Preview image for shared links
+
+### Changed
+
+- New layout, colours and typeface
+- New introduction that states the role I am looking for
+- Projects now explain the problem, approach, result and limits
+- Text is in UK English
+
+### Removed
+
+- Indigo and lavender colours, skill "pills" and the mobile menu button
+- Google Fonts request (the font is now part of the site)
+- Two unused images
+
 ## 2026-12-24: professional update
 
 Visitors see real project screenshots, can reach me by email and can use the site on a phone.
